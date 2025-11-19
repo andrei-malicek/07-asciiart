@@ -1,53 +1,36 @@
-#### Imports et définition des variables globales
-
-# Mandatory for the recursive solution to work on large inputs
 import sys
 sys.setrecursionlimit(2000)
 
 
-#### Fonctions secondaires
-
-
 def artcode_i(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme itératif
+    if not s:
+        return []
+    chars = [s[0]]
+    counts = [1]
 
-    Args:
-        s (str): la chaîne de caractères à encoder
+    for k in range(1, len(s)):
+        if s[k] == s[k - 1]:
+            counts[-1] += 1
+        else:
+            chars.append(s[k])
+            counts.append(1)
 
-    Returns:
-        list: la liste des tuples (caractère, nombre d'occurences)
-    """
-    
-    # votre code ici
-
-    return [ ]
+    return list(zip(chars, counts))
 
 
 def artcode_r(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme récursif
-
-    Args:
-        s (str): la chaîne de caractères à encoder
-
-    Returns:
-        list: la liste des tuples (caractère, nombre d'occurences)
-    """
-    
-    # votre code ici
-
-    # cas de base
-    # recherche nombre de caractères identiques au premier
-    # appel récursif
-
-    return []
-    
-
-#### Fonction principale
+    if not s:
+        return []
+    count = 1
+    while count < len(s) and s[count] == s[0]:
+        count += 1
+    return [(s[0], count)] + artcode_r(s[count:])
 
 
 def main():
     print(artcode_i('MMMMaaacXolloMM'))
     print(artcode_r('MMMMaaacXolloMM'))
+
 
 if __name__ == "__main__":
     main()
